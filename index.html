@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SenTrack - Pencatat Keuangan</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.378.0/dist/umd/lucide.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="side">
+    <div class="brand"><i data-lucide="wallet"></i><span>SenTrack</span></div>
+
+    <nav id="nav" aria-label="Navigasi utama">
+      <button data-act="go" data-p="dashboard"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></button>
+      <button data-act="go" data-p="transaksi"><i data-lucide="arrow-left-right"></i><span>Transaksi</span></button>
+      <button data-act="go" data-p="tabungan"><i data-lucide="piggy-bank"></i><span>Tabungan</span></button>
+      <button data-act="go" data-p="tujuan"><i data-lucide="target"></i><span>Tujuan</span></button>
+      <button data-act="go" data-p="anggaran"><i data-lucide="gauge"></i><span>Anggaran</span></button>
+      <button data-act="go" data-p="laporan"><i data-lucide="bar-chart-3"></i><span>Laporan</span></button>
+      <button data-act="go" data-p="pengaturan"><i data-lucide="settings"></i><span>Pengaturan</span></button>
+    </nav>
+
+    <div class="user" id="user"></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <h1 id="title">Dashboard</h1>
+      <div class="tools">
+        <select id="period" aria-label="Filter periode">
+          <option value="hari">Hari ini</option>
+          <option value="minggu">Minggu ini</option>
+          <option value="bulan" selected>Bulan ini</option>
+          <option value="tahun">Tahun ini</option>
+          <option value="semua">Semua waktu</option>
+        </select>
+        <button class="btn" id="themebtn" data-act="theme" aria-label="Ganti tema"><i data-lucide="moon"></i></button>
+        <button class="btn pri" data-act="tx-add"><i data-lucide="plus"></i><span>Transaksi</span></button>
+      </div>
+    </header>
+
+    <section id="dashboard" class="page"></section>
+
+    <section id="transaksi" class="page">
+      <div class="bar">
+        <input id="q" type="search" placeholder="Cari transaksi…" aria-label="Cari transaksi">
+        <select id="fc" aria-label="Filter kategori"></select>
+        <input id="fa" type="date" aria-label="Dari tanggal">
+        <input id="fb" type="date" aria-label="Sampai tanggal">
+      </div>
+      <div class="card" id="txlist"></div>
+    </section>
+
+    <section id="tabungan"   class="page"></section>
+    <section id="tujuan"     class="page"></section>
+    <section id="anggaran"   class="page"></section>
+    <section id="laporan"    class="page"></section>
+    <section id="pengaturan" class="page"></section>
+  </main>
+
+  <!-- Dialog form & konfirmasi (diisi oleh JavaScript) -->
+  <dialog id="dlg"><form id="frm" novalidate></form></dialog>
+  <div id="toasts" aria-live="polite"></div>
+</body>
+</html>
